@@ -1,6 +1,7 @@
 import { Component, HostListener } from '@angular/core';
 import { Router } from '@angular/router';
 import { GameStateService } from '../../services/game-state.service';
+import { BgmService } from '../../services/bgm.service';
 import { CommonModule } from '@angular/common';
 
 interface CameraContent {
@@ -532,9 +533,10 @@ export class CameraComponent {
     }
   ];
 
-  constructor(private router: Router, private gameStateService: GameStateService) {}
+  constructor(private router: Router, private gameStateService: GameStateService, private bgm: BgmService) {}
 
   ngOnInit() {
+    this.bgm.play('assets/bgm/game-art.mp3');
     this.cameraContent.sort((a, b) => a.id - b.id);
   }
 

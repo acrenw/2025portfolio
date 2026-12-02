@@ -2,6 +2,7 @@ import { Component, OnInit, OnDestroy, ViewChild, ElementRef, HostListener } fro
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { GameStateService } from '../services/game-state.service';
+import { BgmService } from '../services/bgm.service';
 
 interface Viewport {
   scale: number;
@@ -124,15 +125,16 @@ c252wang@uwaterloo.ca | +1 226-698-7985
 
 P.S. You can find more technical details on my computer.`;
 
-  constructor(private router: Router, private gameStateService: GameStateService) {}
+  constructor(private router: Router, private gameStateService: GameStateService, private bgm: BgmService) {}
 
   ngOnInit() {
+    this.bgm.play('assets/bgm/game-base.mp3');
     if (typeof window !== 'undefined') {
       this.initializeCanvas();
       this.loadImages();
       this.setupEventListeners();
       this.startAnimations();
-      
+
       // restore state from service
       this.restoreGameState();
     }

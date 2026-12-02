@@ -2,6 +2,7 @@ import { Component, HostListener } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { GameStateService } from '../../services/game-state.service';
+import { BgmService } from '../../services/bgm.service';
 import { CommonModule } from '@angular/common';
 
 interface DanceContent {
@@ -275,9 +276,10 @@ export class DanceMatComponent {
     },
   ];
 
-  constructor(private router: Router, private gameStateService: GameStateService, private sanitizer: DomSanitizer) {}
+  constructor(private router: Router, private gameStateService: GameStateService, private sanitizer: DomSanitizer, private bgm: BgmService) {}
 
   ngOnInit() {
+    this.bgm.play('assets/bgm/game-dance.mp3');
     this.danceContent.sort((a, b) => a.id - b.id);
   }
 

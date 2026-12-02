@@ -1,6 +1,7 @@
 import { Component, HostListener } from '@angular/core';
 import { Router } from '@angular/router';
 import { GameStateService } from '../../services/game-state.service';
+import { BgmService } from '../../services/bgm.service';
 import { CommonModule } from '@angular/common';
 
 interface BookContent {
@@ -44,9 +45,10 @@ export class BookshelfComponent {
     // }
   ];
 
-  constructor(private router: Router, private gameStateService: GameStateService) {}
+  constructor(private router: Router, private gameStateService: GameStateService, private bgm: BgmService) {}
 
   ngOnInit() {
+    this.bgm.play('assets/bgm/game-piano.mp3');
     this.bookContent.sort((a, b) => a.id - b.id);
   }
 
