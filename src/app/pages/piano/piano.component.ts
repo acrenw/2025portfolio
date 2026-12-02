@@ -132,6 +132,15 @@ export class PianoComponent {
       thumbnailUrl: 'assets/piano/doing-alright.png',
       type: 'audio',
       category: 'composed'
+    },
+    {
+      id: 10,
+      title: 'BGM Cyberpunk',
+      caption: 'A cyberpunk-themed background music track I produced in Logic Pro.',
+      videoUrl: 'assets/piano/bgm-cyberpunk.mp4',
+      thumbnailUrl: 'assets/piano/bgm-cyberpunk.png',
+      type: 'video',
+      category: 'composed'
     }
   ];
 
