@@ -142,6 +142,16 @@ export class PianoComponent {
       thumbnailUrl: 'assets/piano/bgm-cyberpunk.png',
       type: 'video',
       category: 'composed'
+    },
+    {
+      id: 11,
+      title: 'Lotus Born',
+      caption: '',
+      audioUrl: 'assets/piano/lotus-born.mp3',
+      pdfUrl: 'assets/piano/lotus-born.pdf',
+      thumbnailUrl: 'assets/piano/lotus-born.png',
+      type: 'audio',
+      category: 'composed'
     }
   ];
 
